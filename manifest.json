@@ -1,0 +1,74 @@
+{
+  "id": "changelog",
+  "name": "Changelog Connector",
+  "version": "0.2.0",
+  "description": "Collects RSS/Atom/Markdown changelogs",
+  "platforms": ["windows", "macos", "linux"],
+  "runtime": "python",
+  "entry": "main.py",
+  "args": [],
+  "env": {},
+  "capabilities": {
+    "can_collect": true,
+    "can_send": false,
+    "can_execute": false,
+    "can_watch": false
+  },
+  "config_schema": {
+    "type": "object",
+    "properties": {
+      "sources": {
+        "type": "array",
+        "title": "Sources",
+        "items": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": ["github", "url"],
+              "default": "url",
+              "title": "Type"
+            },
+            "name": { "type": "string", "title": "Name" },
+            "repo": { "type": "string", "title": "GitHub Repo" },
+            "url": { "type": "string", "title": "URL" },
+            "format": {
+              "type": "string",
+              "enum": ["auto", "rss", "markdown"],
+              "default": "auto",
+              "title": "Format"
+            },
+            "enabled": { "type": "boolean", "default": true, "title": "Enabled" },
+            "max_entries": { "type": "number", "default": 20, "title": "Max Entries" }
+          },
+          "required": ["kind"]
+        }
+      },
+      "summary_prompt_hint": { "type": "string", "title": "Summary Prompt Hint" }
+    },
+    "ui_schema": [
+      {
+        "kind": "table",
+        "id": "sources",
+        "label": "Subscriptions",
+        "columns": [
+          { "kind": "field", "id": "kind" },
+          { "kind": "field", "id": "name" },
+          { "kind": "field", "id": "repo" },
+          { "kind": "field", "id": "url" },
+          { "kind": "field", "id": "format" },
+          { "kind": "field", "id": "enabled" },
+          { "kind": "field", "id": "max_entries" }
+        ]
+      },
+      {
+        "kind": "group",
+        "id": "summary",
+        "label": "Summary",
+        "children": [
+          { "kind": "field", "id": "summary_prompt_hint", "widget": "textarea", "rows": 4 }
+        ]
+      }
+    ]
+  }
+}
